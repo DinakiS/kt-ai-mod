@@ -2,8 +2,9 @@
     "id": "ai_talk",
     "name": "AI talk",
     "version": "1.0",
-    "description": "",
+    "description": "Talk to any character with AI.\n\n{a=https://wiki.kunoichi-trainer.ninja/mods:ai}Setup guide{/a}\n\n{a=https://github.com/DinakiS/kt-ai-mod/}Source code{/a}",
     "game_version": "0.24",
+    "image": "https://storage.kunoichi-trainer.ninja/public/mods/images/official/ai-talk.webp",
     "load_strategy": "include",
     "author": "Dinaki"
 }
