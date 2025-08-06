@@ -1,0 +1,12 @@
+screen options_ai_talk_openrouter():
+    vbox:
+        box_wrap False
+        spacing 25
+
+        use option_item("API key\n{size=14}" + str(ai_talk.openrouter_api_key) + "{/size}", [
+            ("Change", Show("options_ai_talk_input", None, text_description="OpenRouter api key", input_action=VariableInputValue("ai_talk.openrouter_api_key")))
+        ])
+
+        use option_item("Model\n{size=14}" + str(ai_talk.openrouter_model) + "{/size}", [
+            ("Change", Show("options_ai_talk_input", None, text_description="OpenRouter model", input_action=VariableInputValue("ai_talk.openrouter_model")))
+        ])

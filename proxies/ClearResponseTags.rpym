@@ -1,0 +1,14 @@
+init python in ai_talk:
+    class ClearResponseTagsProxy():
+        def __init__(self, provider):
+            self.provider = provider
+
+        def make_request(self, prompt, chars):
+            response = self.provider.make_request(prompt, chars)
+
+            if "[" in response:
+                response = response.replace(f"[", "").replace("]", "")
+            if "{" in response:
+                response = response.replace("{", "").replace("}", "")
+            
+            return response

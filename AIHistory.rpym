@@ -1,0 +1,24 @@
+init python in ai_talk:
+    class ChatsHistory():
+        def __init__(self):
+            self.history = dict()
+
+        def get_char_history(self, char):
+            return self.history.get(char, [])
+
+        def set_char_history(self, char, history):
+            self.history[char] = history
+
+        def add_to_char_history(self, char, message):
+            if char in self.history:
+                self.history[char].append(message)
+            else:
+                self.history[char] = [message]
+
+        def clear_char_history(self, char):
+            self.history[char] = []
+        
+        def clear_history(self):
+            self.history = dict()
+
+    chats_history = ChatsHistory()

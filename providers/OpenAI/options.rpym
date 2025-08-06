@@ -1,0 +1,16 @@
+screen options_ai_talk_openai():
+    vbox:
+        box_wrap False
+        spacing 25
+
+        use option_item("API key\n{size=14}" + str(ai_talk.openai_api_key) + "{/size}", [
+            ("Change", Show("options_ai_talk_input", None, text_description="OpenAI api key", input_action=VariableInputValue("ai_talk.openai_api_key")))
+        ])
+
+        use option_item("Model\n{size=14}" + str(ai_talk.openai_model) + "{/size}", [
+            ("Change", Show("options_ai_talk_input", None, text_description="OpenAI model", input_action=VariableInputValue("ai_talk.openai_model")))
+        ])
+
+        use option_item("Host\n{size=14}" + str(ai_talk.openai_host) + "{/size}", [
+            ("Change", Show("options_ai_talk_input", None, text_description="OpenAI host", input_action=VariableInputValue("ai_talk.openai_host")))
+        ])

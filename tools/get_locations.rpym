@@ -1,0 +1,10 @@
+init python in ai_talk:
+    def tool_get_locations():
+        """
+            Get list of all available locations
+        """
+
+        renpy.notify("Get locations tool called")
+        return json.dumps(knowledge_base.locations)
+
+    ai_tools.add_tool(tool_get_locations)

@@ -1,0 +1,19 @@
+init python in ai_talk:
+    def tool_update_emotion(new_emotion):
+        """
+            Update character emotion
+        """
+        renpy.notify("Update emotion" + new_emotion)
+        char = AITalk.get_shown_chars()[0]
+
+        update = knowledge_base.get_character(char).get("emotions", {}).get(new_emotion, None)
+
+        if update:
+            real_char = getattr(store, char)
+            real_char.update(update)
+
+            return "Emotion updated. Current emotion: " + new_emotion
+    
+        return "Emotion not found. Please use one of the following: " + ", ".join(knowledge_base.get_character(char).get("emotions", {}).keys())
+
+    ai_tools.add_tool(tool_update_emotion)

@@ -1,0 +1,38 @@
+default persistent.ai_talk_ollama_model = ""
+default persistent.ai_talk_ollama_host = "http://localhost:11434"
+
+init 1 python in ai_talk:
+    import requests
+    import store
+    from store import persistent
+
+    class OllamaProvider(AIProvider):
+        name = "Ollama"
+        options = "options_ai_talk_ollama"
+
+        def __init__(self, model = None, host=None):
+            self.host = host or persistent.ai_talk_ollama_host
+            self.model = model or persistent.ai_talk_ollama_model
+            self.host = self.host + "/api/chat"
+
+            self.system_messages_generator = BaseMessageGenerator()
+
+        def get_body(self, char):
+            return {
+                "model": self.model,
+                "messages": chats_history.get_char_history(char),
+                "stream": False,
+                "tools": ai_tools.tools_schemas
+            }
+
+        def list_models(self):
+            try :
+                response = requests.get(self.host + "/api/tags")
+                result = response.json()
+                models = result.get("models", [])
+
+                model_names = [ model["name"] for model in models ]
+
+                return model_names
+            except:
+                return []

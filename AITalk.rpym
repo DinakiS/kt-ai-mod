@@ -1,0 +1,26 @@
+init python in ai_talk:
+    import store
+
+    class AITalk:
+        def __init__(self, provider):
+            self.provider = ParseSceneProxy(ParseOutfitsProxy(ParseEmotionsProxy(ParseLocationChangeProxy(ClearResponseTagsProxy(provider)))))
+
+        def get_response(self, prompt):
+            chars = AITalk.get_shown_chars()
+            return self.provider.make_request(prompt, chars[0])
+
+        @staticmethod
+        def get_shown_chars():
+            tags = list(renpy.get_showing_tags())
+            visible_chars = []
+
+            for tag in tags:
+                if hasattr(store.character, tag):
+                    visible_chars.append(tag)
+
+            return visible_chars
+
+        @staticmethod
+        def list_providers():
+            prodivers = AIProvider.__subclasses__()
+            return filter(lambda x: x.visible, prodivers)

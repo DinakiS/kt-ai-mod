@@ -1,0 +1,9 @@
+{
+    "id": "ai_talk",
+    "name": "AI talk",
+    "version": "1.0",
+    "description": "",
+    "game_version": "0.24",
+    "load_strategy": "include",
+    "author": "Dinaki"
+}

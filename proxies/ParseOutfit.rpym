@@ -1,0 +1,29 @@
+init python in ai_talk:
+    import store
+
+    class ParseOutfitsProxy():
+        def __init__(self, provider):
+            self.provider = provider
+
+        def make_request(self, prompt, chars):
+            response = self.provider.make_request(prompt, chars)
+
+            # get location from `(outfit: "location name")`
+            if "(outfit: " in response:
+                outfit = response.split("(outfit: ")[1].split(")")[0]
+
+                # remove command from response
+                response = response.replace("(outfit: " + outfit + ")", "").strip()
+
+                outfit = outfit.replace("\\_", "_").replace('"', '')
+
+                char_data = knowledge_base.get_character(chars)
+
+                if char_data and "outfits" in char_data and outfit in char_data["outfits"]:
+                    char = getattr(store, chars)
+                    #char.reset()
+                    char.update(char_data["outfits"][outfit])
+                else:
+                    renpy.notify("Could not find outfit: " + outfit)
+
+            return response

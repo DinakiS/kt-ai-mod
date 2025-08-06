@@ -1,0 +1,57 @@
+default ai_talk.openai_api_key = ""
+default ai_talk.openai_host = "https://api.openai.com/v1/chat/completions"
+default ai_talk.openai_model = "gpt-4.1"
+
+init 1 python in ai_talk:
+    import requests
+
+    class OpenAIProvider(AIProvider):
+        name = "OpenAI"
+        options = "options_ai_talk_openai"
+
+        def __init__(self, api_key = None):
+            self.api_key = api_key or openai_api_key
+
+            self.host = openai_host or "https://api.openai.com/v1/chat/completions"
+
+            self.system_messages_generator = BaseMessageGenerator()
+
+        def get_headers(self):
+            return {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer {}".format(self.api_key)
+            }
+
+        def get_body(self, char):
+            return {
+                "model": ai_talk.openai_model,
+                "messages": chats_history.get_char_history(char)
+            }
+
+        def parse_request(self, response, char):
+            json_resp = response.json()
+
+            print(str(json_resp))
+
+            if response.status_code != 200:
+                return "Unknown Error."
+
+            choices = json_resp.get("choices", [])
+            if len(choices) == 0:
+                return "Unknown Error."
+
+            message = choices[0].get("message", {})
+            content = message.get("content", "")
+            tool_calls = choices[0].get("message", {}).get("tool_calls", [])
+
+            if len(tool_calls) > 0:
+                result = ai_tools.use_tools(tool_calls)
+                chats_history.add_to_char_history(char, { "role": "assistant", "content": result })
+
+                if result.startswith("Reply: "):
+                    return result[len("Reply: "):]
+
+                return None
+
+            chats_history.add_to_char_history(char, { "role": "assistant", "content": content })
+            return content

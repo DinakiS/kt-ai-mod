@@ -1,0 +1,12 @@
+screen options_ai_talk_cloudflare():
+    vbox:
+        box_wrap False
+        spacing 25
+
+        use option_item("Host\n{size=14}" + str(persistent.ai_talk_cloudflare_host) + "{/size}", [
+            ("Change", Show("options_ai_talk_input", None, text_description="Host URL", input_action=VariableInputValue("persistent.ai_talk_cloudflare_host")))
+        ])
+
+        use option_item("Token\n{size=14}" + str(persistent.ai_talk_cloudflare_token) + "{/size}" , [
+            ("Change", Show("options_ai_talk_input", None, text_description="API Token", input_action=VariableInputValue("persistent.ai_talk_cloudflare_token")))
+        ])

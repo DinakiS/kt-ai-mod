@@ -1,0 +1,32 @@
+{
+    "flowers": {
+        "name": "Ino's flower shop",
+        "description": "Ino works here and owns a flower shop. It's a family business. Flowers all around the shop. It's not big, but it's not small either.",
+        "place": "place_flowers"
+    },
+    "home": {
+        "name": "Player's house",
+        "description": "Player lives here. The house has 1 room and balcony.",
+        "place": "place_home"
+    },
+    "school hall": {
+        "name": "School hall",
+        "description": "Konoha's school hall. Hinata works in the school as teacher.",
+        "place": "place_school_hall"
+    },
+    "hospital": {
+        "name": "Konoha's hospital",
+        "description": "Sakura works here. She has her own cabinet.",
+        "place": "place_hospital"
+    },
+    "shop": {
+        "name": "Tenten's shop",
+        "description": "Tenten works here. She sells weapons, jutsu scrolls, outfits for other girls, sex toys and more.",
+        "place": "place_shop"
+    },
+    "ramen": {
+        "name": "Ichiraku ramen",
+        "description": "Ramen shop. Teuchi works here and his daughter Ayame. 1 ramen costs 10 Ryo.",
+        "place": "place_ramen"
+    }
+}

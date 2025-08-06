@@ -1,0 +1,9 @@
+init python in ai_talk:
+    def tool_reply_to_player(message):
+        """
+            Send message back to player
+        """
+        renpy.notify("Reply to player")
+        return "Reply: " + message
+
+    ai_tools.add_tool(tool_reply_to_player)

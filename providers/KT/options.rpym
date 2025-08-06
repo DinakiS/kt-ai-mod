@@ -1,0 +1,4 @@
+screen options_ai_talk_kt():
+    vbox:
+        box_wrap False
+        spacing 25

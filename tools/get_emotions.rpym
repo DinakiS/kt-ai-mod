@@ -1,0 +1,16 @@
+init python in ai_talk:
+    def tool_get_emotions():
+        """
+            Get list of all available emotions
+        """
+        renpy.notify("Get emotions")
+        char = AITalk.get_shown_chars()[0]
+
+        emotions = knowledge_base.get_character(char).get("emotions", None)
+
+        if emotions:
+            return list(emotions.keys())
+
+        return "No emotions"
+
+    ai_tools.add_tool(tool_get_emotions)

@@ -1,0 +1,13 @@
+screen ai_talk_icon():
+    imagebutton:
+        xpos 710
+        if renpy.variant("mobile"):
+            xpos 750
+        idle "ai_talk/chat_icon.webp"
+        hover img_light("ai_talk/chat_icon.webp", 0.2)
+        action Function(AiTalkModule.on_icon_click)
+
+screen ai_talk_close_dialogue():
+    textbutton "Close":
+        xalign 1.0
+        action Function(AiTalkModule.stop_loop)

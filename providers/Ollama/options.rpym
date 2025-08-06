@@ -1,0 +1,12 @@
+screen options_ai_talk_ollama():
+    vbox:
+        box_wrap False
+        spacing 25
+
+        use option_item("Host\n{size=14}" + str(persistent.ai_talk_ollama_host) + "{/size}", [
+            ("Change", Show("options_ai_talk_input", None, text_description="Host URL", input_action=VariableInputValue("persistent.ai_talk_ollama_host")))
+        ])
+
+        use option_item("Model\n{size=14}" + str(persistent.ai_talk_ollama_model) + "{/size}" , [
+            ("Change", Show("options_ai_talk_input", None, text_description="Model name", input_action=VariableInputValue("persistent.ai_talk_ollama_model")))
+        ])

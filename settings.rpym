@@ -1,0 +1,44 @@
+screen options_ai_talk():
+    python:
+        available_providers = ai_talk.AITalk.list_providers()
+        actions = [(Provider.name, SetField(ai_talk, "SelectedProvider", Provider)) for Provider in available_providers]
+
+    vbox:
+        box_wrap False
+        spacing 25
+
+        use option_item("Provider", actions)
+
+        if hasattr(ai_talk.SelectedProvider, "options"):
+            use expression ai_talk.SelectedProvider.options
+
+screen options_ai_talk_input(text_description="", input_action=NullAction()):
+    modal True
+    frame:
+        xalign 0.5
+        padding gui.frame_borders_new.padding
+        at name_input_appear
+
+        if renpy.variant("mobile"):
+            yalign 0.0
+        else:
+            yalign 0.5
+        xsize 300 ysize 200
+
+        if text_description:
+            text text_description:
+                xalign 0.5 yalign 0.0
+                yoffset 10
+                font gui.interface_text_font
+
+        input value input_action copypaste True:
+            color "#F64F55"
+            xalign 0.5
+            yalign 0.5
+        key "K_RETURN" action Hide("options_ai_talk_input")
+
+        textbutton "OK":
+            text_idle_color "#fff"
+            default_focus True
+            xalign 1.0 yalign 1.0
+            action Hide("options_ai_talk_input")

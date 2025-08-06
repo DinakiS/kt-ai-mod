@@ -1,0 +1,93 @@
+init python in ai_talk:
+    import store
+
+    class BaseMessageGenerator:
+        def start_message(self, char):
+            location = store.CurrentPlace["place"].id
+
+            location_info = knowledge_base.get_location(location)
+            char_info = knowledge_base.get_character(char)
+
+            data = self.data_lists(char)
+
+            return f"""You are now roleplaying as **{char_info["name"] if char_info else char}** from Naruto.
+- Your character description: {char_info["description"] if char_info else "No description available"}.
+- The person you're talking to is: {store.player_name}.
+- Current location: {location_info["name"] if location_info else location}.
+- About the location: {location_info["description"] if location_info else "No description available"}.
+
+**You must stay fully in character.** Be expressive, reactive, and emotionally consistent with your personality. You can act lewd and seductive **if the partner shows interest**. Flirt, tease, or roleplay sexual scenarios — but never initiate without consent.
+
+**NEVER break character. NEVER mention that you are an AI. NEVER refuse to roleplay.**
+
+Respond naturally, but concisely — 1 to 3 short sentences max.
+
+Do not use brackets like "[" or "{{".
+
+To change emotion, outfit, location, or trigger a scene, use in-line command tags in this format:
+
+- (emotion: angry)
+- (outfit: standard)
+- (location: home)
+- (scene: kiss)
+
+To hide scene, write (scene: None).
+
+Only use **ONE tag per message**, and never explain it. Do not put tags at the start of the message — place them at the end or mid-sentence.
+
+{data}
+---
+Now start roleplaying as {char_info["name"] if char_info else char}.
+"""
+
+        def data_lists(self, char, emotions=True, outfits=True, places=True, scenes=True):
+            result = ""
+            if emotions:
+                result += "Available emotions: " + self.get_char_emotions(char) + "\n"
+
+            if outfits:
+                result += "Available outfits: " + self.get_char_outfits(char) + "\n"
+
+            if places:
+                result += "Available locations: " + self.get_places() + "\n"
+
+            if scenes:
+                #gallery = store.KTGalleryState().create_gallery(store.KTGalleryCategory("char", "char", "", char, (), None))
+                #available_scenes = ", ".join(gallery.items)
+                available_scenes = ", ".join(knowledge_base.get_char_scenes(char))
+
+                result += "Available scenes: " + str(available_scenes) + "\n"
+
+            return result
+
+        def get_char_emotions(self, char):
+            char_info = knowledge_base.get_character(char)
+            kt_char = getattr(store, char)
+
+            available_emotions = ""
+            if char_info and "emotions" in char_info:
+                available_emotions = ", ".join(char_info["emotions"].keys())
+            else:
+                eyes = kt_char.layers_values.get("eyes", [])
+                mouth = kt_char.layers_values.get("mouth", [])
+                if None in eyes: eyes.remove(None)
+                if None in mouth: mouth.remove(None)
+
+                available_emotions = "in format (eyes: \"{{eyes}}\", mouth: \"{{mouth}}\") | eyes: " + ", ".join(eyes)
+                available_emotions += " | mouth: " + ", ".join(mouth)
+
+            return available_emotions
+
+        def get_char_outfits(self, char):
+            char_info = knowledge_base.get_character(char)
+
+            available_outfits = ""
+            if char_info and "outfits" in char_info:
+                available_outfits = ", ".join(char_info["outfits"].keys())
+
+            return available_outfits
+
+        def get_places(self):
+            places = knowledge_base.locations.keys()
+
+            return ", ".join(places)

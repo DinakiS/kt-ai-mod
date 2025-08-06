@@ -1,0 +1,63 @@
+default ai_talk.SelectedProvider = ai_talk.OpenRouterProvider
+
+init python:
+
+    options_tabs.append(("AI", "options_ai_talk"))
+
+    class AiTalkModule(Module):
+        subscribe_on_events=["game_loaded", "game_start", "time_update", "hide_screen", "show_screen"]
+
+        def on_event(self, event):
+            if event.type == "game_loaded" or event.type == "game_start":
+                renpy.show_screen("ai_talk_icon")
+            elif event.type == "time_update":
+                ai_talk.chats_history.clear_history()
+            elif event.type == "hide_screen" and event.tag == "ui":
+                renpy.hide_screen("ai_talk_icon")
+            elif event.type == "show_screen" and event.tag == "ui":
+                renpy.show_screen("ai_talk_icon")
+
+        @staticmethod
+        def on_icon_click():
+            visible_chars = AiTalkModule.get_chars_on_screen()
+
+            if len(visible_chars) == 0:
+                renpy.notify(_("No characters to talk to"))
+                return
+
+            if len(visible_chars) == 1:
+                renpy.invoke_in_new_context(AiTalkModule.start_interaction, visible_chars[0])
+                return
+
+            renpy.notify(_("Too many characters on one screen"))
+
+        @staticmethod
+        def start_interaction(char):
+            renpy.show_screen("ai_talk_close_dialogue")
+
+            while True:
+                prompt = renpy.input("Talk to {}".format(__(char.name)))
+                renpy.say(char, "* Thinking... *{nw}")
+
+                bot = ai_talk.AITalk(ai_talk.SelectedProvider())
+                response = bot.get_response(prompt)
+                renpy.say(char, response)
+
+        @staticmethod
+        def stop_loop():
+            raise renpy.game.RestartTopContext()
+
+        @staticmethod
+        def get_chars_on_screen():
+            tags = list(renpy.get_showing_tags())
+
+            visible_chars = []
+
+            for tag in tags:
+                if (
+                    hasattr(store.character, tag) and
+                    hasattr(store, tag)
+                ):
+                    visible_chars.append(getattr(store.character, tag))
+
+            return visible_chars

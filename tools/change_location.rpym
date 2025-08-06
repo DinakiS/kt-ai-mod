@@ -1,0 +1,22 @@
+init python in ai_talk:
+    import store
+
+    def tool_change_location(location_id):
+        """
+            Change current location
+        """
+
+        new_location = knowledge_base.get_location(location_id)
+
+        if new_location:
+            place = getattr(store, new_location["place"])
+
+            visible_chars = AITalk.get_shown_chars()
+            char = getattr(store, str(visible_chars[0]))
+
+            store.render_place2(place, active=False, char=[(char, "mid center")])
+            return "Location changed. Current location: " + new_location["name"] + " - " + new_location["description"]
+
+        return "Location not found. Please use one of the following: " + ", ".join(knowledge_base.get_locations().keys())
+
+    ai_tools.add_tool(tool_change_location)

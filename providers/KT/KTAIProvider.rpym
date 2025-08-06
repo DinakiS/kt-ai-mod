@@ -1,0 +1,32 @@
+init 1 python in ai_talk:
+    import requests
+    import store
+    from store import persistent
+
+    class KTAIProvider(AIProvider):
+        name = "Kunochi Trainer AI"
+        options = "options_ai_talk_kt"
+        visible = False
+
+        def __init__(self):
+            self.email = persistent.entered_patron_email
+            self.code = persistent.entered_patron_code
+            self.version = store.config.version
+
+            self.system_messages_generator = BaseMessageGenerator()
+
+            self.host = "https://ai-talk.kunoichi-trainer.ninja/v1/worker"
+
+        def get_headers(self):
+            return {
+                "Content-Type": "application/json",
+                "X-Patron-Email": self.email,
+                "X-Patron-Code": self.code,
+                "X-Game-Version": self.version
+            }
+
+        def list_models(self):
+            try :
+                return []
+            except:
+                return []

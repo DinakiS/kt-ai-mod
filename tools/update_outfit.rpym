@@ -1,0 +1,19 @@
+init python in ai_talk:
+    def tool_change_outfit(outfit):
+        """
+            Change character outfit
+        """
+        renpy.notify("Update outfit" + outfit)
+        char = AITalk.get_shown_chars()[0]
+
+        update = knowledge_base.get_character(char).get("outfits", {}).get(outfit, None)
+
+        if update:
+            real_char = getattr(store, char)
+            real_char.update(update)
+
+            return "Outfit updated. Current outfit: " + outfit
+    
+        return "Outfit not found. Please use one of the following: " + ", ".join(knowledge_base.get_character(char).get("outfits", {}).keys())
+
+    ai_tools.add_tool(tool_change_outfit)

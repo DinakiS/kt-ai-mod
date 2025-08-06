@@ -1,0 +1,31 @@
+init python in ai_talk:
+    import store
+
+    class ParseLocationChangeProxy():
+        def __init__(self, provider):
+            self.provider = provider
+
+        def make_request(self, prompt, chars):
+            response = self.provider.make_request(prompt, chars)
+
+            # get location from `(location: "location name")`
+            if "(location: " in response:
+                location_id = response.split("(location: ")[1].split(")")[0]
+
+                # remove command from response
+                response = response.replace("(location: " + location_id + ")", "").strip()
+
+                location_id = location_id.replace("\\_", "_").replace('"', '')
+                location_data = knowledge_base.get_location(location_id)
+
+                if location_data:
+                    #renpy.notify("Found location: " + location_id)
+                    location = getattr(store, location_data['place'])
+
+                    if location.id != store.CurrentPlace["place"].id:
+                        char = getattr(store, chars)
+                        store.render_place2(location, active=False, char=[(char, "mid center")])
+                else:
+                    renpy.notify("Could not find location: " + location_id)
+
+            return response

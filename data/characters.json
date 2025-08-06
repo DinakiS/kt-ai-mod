@@ -1,0 +1,77 @@
+{
+    "sakura": {
+        "name": "Haruno Sakura",
+        "description": "Sakura is a skilled kunoichi (female ninja) with expertise in medical jutsu. Initially, she is characterized by her intelligence, determination, and her unrequited crush on Uchiha Sasuke.",
+        "emotions": {
+            "neutral": { "eyes": "default", "mouth": "default", "blush": null },
+            "sad": { "eyes": "sad", "mouth": "sad", "blush": null },
+            "surprised": { "eyes": "srp", "mouth": "ang_little", "blush": null },
+            "shocked": { "eyes": "srp", "mouth": "srp", "blush": null },
+            "angry": { "eyes": "ang", "mouth": "ang", "blush": null },
+            "crying": { "eyes": "cry1", "mouth": "sad", "blush": null },
+            "hard_crying": { "eyes": "cry3", "mouth": "srp", "blush": null },
+            "confused": { "eyes": "lftDwn", "mouth": "hmm2", "blush": null },
+            "blush": { "eyes": "default", "mouth": "default", "blush": "blush" }
+        },
+        "outfits": {
+            "standard": { "top": "default", "bottom": "default", "costume": null },
+            "naked": { "head": null, "shorts": null, "bottom": null, "top": null, "left_hand": "naked", "right_hand": "naked", "costume": null },
+            "swim_suit_regular": { "head": null, "shorts": null, "bottom": "swm", "top": "swm", "left_hand": "naked", "right_hand": "naked", "costume": null },
+            "swim_suit_sexy": { "head": null, "shorts": null, "bottom": "swm", "top": "swm2", "left_hand": "naked", "right_hand": "naked", "costume": null },
+            "home_outfit": { "head": null, "shorts": null, "bottom": "home", "top": "short", "left_hand": "naked", "right_hand": "naked", "costume": null },
+            "nightgown": { "head": null, "shorts": null, "bottom": null, "top": null, "left_hand": "naked", "right_hand": "naked", "costume": "nightgown-pink" }
+        }
+    },
+    "ino": {
+        "name": "Yamanaka Ino",
+        "description": "Ino is a kunoichi (female ninja) and a member of Team 10, alongside Shikamaru Nara and Choji Akimichi. Ino is skilled in the use of mind-based techniques, particularly the clan-specific jutsu of the Yamanaka family. She is portrayed as confident, assertive, fashion-conscious and very lewd.",
+        "emotions": {
+            "neutral": { "eyes": "default", "mouth": "default", "blush": null },
+            "sad": { "eyes": "sad", "mouth": "sad", "blush": null },
+            "surprised": { "eyes": "srp", "mouth": "default", "blush": null },
+            "shocked": { "eyes": "srp", "mouth": "wow", "blush": null },
+            "angry": { "eyes": "ang", "mouth": "ang", "blush": null },
+            "sexy": { "eyes": "closed_little", "mouth": "default", "blush": "blush" },
+            "blush": { "eyes": "default", "mouth": "default", "blush": "blush" }
+        },
+        "outfits": {
+            "standard": { "top": "default", "bottom": "default", "right_hand": "default", "left_hand": "default", "bra": "default", "panties": "default", "costume": null},
+            "naked": { "top": null, "bottom": null, "bra": null, "panties": null, "costume": null, "right_hand": "default", "left_hand": "default"},
+            "touching_boobs": {"top": "touch_boobs", "right_hand": null, "left_hand": null, "costume": null},
+            "home_outfit": { "costume": "home" },
+            "underwear": { "top": null, "bottom": null, "boobs": "default", "right_hand": "default", "left_hand": "default", "bra": "default", "panties": "default", "costume": null }
+        }
+    },
+    "tenten": {
+        "name": "Tenten",
+        "description": "Tenten is a kunoichi (female ninja) and a member of Team Guy, led by Might Guy. Tenten is known for her expertise in weapon-based combat, particularly with throwing weapons and scrolls. Tenten is depicted as a determined and skilled ninja with a strong sense of duty. She is recognized for her proficiency in using a variety of weapons in battle.",
+        "emotions": {
+            "neutral": { "eyes": "default", "mouth": "default", "blush": null },
+            "sad": { "eyes": "sad", "mouth": "sad", "blush": null },
+            "surprised": { "eyes": "surprised", "mouth": "surprised", "blush": null },
+            "tense": { "eyes": "tense", "mouth": "tense", "blush": null },
+            "scared": { "eyes": "scared", "mouth": "sad", "blush": null },
+            "blush": { "eyes": "blush", "mouth": "blush", "blush": null }
+        },
+        "outfits": {
+            "standard": { "costume": "default" },
+            "home": { "costume": "home" }
+        }
+    },
+    "hinata": {
+        "name": "Hinata Hyuga",
+        "description": "Hinata is a kunoichi (female ninja) and a member of Team Kurenai, led by Kurenai Yuhi. Hinata is a member of the Hyuga clan, known for their exceptional skills in the use of the Byakugan, a powerful dojutsu (eye technique). Shy and lacking self-confidence. Hinata is also notable for her romantic feelings for Naruto Uzumaki.",
+        "emotions": {
+            "neutral": { "eyes": "default", "mouth": "default", "emo": null },
+            "shy": { "eyes": "shy", "mouth": "shy", "emo": null },
+            "very_shy": { "eyes": "shy_big", "mouth": "shy", "emo": "red_face" },
+            "smiling": { "eyes": "sml", "mouth": "default", "emo": null },
+            "angry": { "eyes": "ang", "mouth": "ang", "emo": null },
+            "surprised": { "eyes": "srp", "mouth": "srp", "emo": null }
+        },
+        "outfits": {
+            "standard": { "costume": "default" },
+            "home": { "costume": "home" }
+        }
+    }
+}

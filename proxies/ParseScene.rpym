@@ -1,0 +1,54 @@
+init python in ai_talk:
+    import store
+
+    class ParseSceneProxy():
+        def __init__(self, provider):
+            self.provider = provider
+
+        def make_request(self, prompt, chars):
+            response = self.provider.make_request(prompt, chars)
+
+            # get scene from `(scene: "scene name")`
+            if "(scene: " in response:
+                scene = response.split("(scene: ")[1].split(")")[0]
+
+                # remove command from response
+                response = response.replace("(scene: " + scene + ")", "").strip()
+
+                scene = scene.replace("\\_", "_").replace('"', '')
+
+                if scene == "None":
+                    renpy.hide("CG")
+                else:
+                    char_scenes = knowledge_base.get_char_scenes(chars)
+
+                    if scene in char_scenes:
+                        scene_data = knowledge_base.get_scene(chars, scene)
+                        renpy.show(scene_data.get("id"))
+                    else:
+                        renpy.notify("Could not find scene: " + scene)
+
+            return response
+
+    class ParseSceneProxy_OLD():
+        def __init__(self, provider):
+            self.provider = provider
+
+        def make_request(self, prompt, chars):
+            response = self.provider.make_request(prompt, chars)
+
+            # get scene from `(scene: "scene name")`
+            if "(scene: " in response:
+                scene = response.split("(scene: ")[1].split(")")[0]
+
+                # remove command from response
+                response = response.replace("(scene: " + scene + ")", "").strip()
+
+                scene = scene.replace("\\_", "_").replace('"', '')
+
+                if scene in renpy.list_images():
+                    renpy.show(scene)
+                else:
+                    renpy.notify("Could not find scene: " + scene)
+
+            return response

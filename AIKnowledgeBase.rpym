@@ -1,0 +1,41 @@
+init python in ai_talk:
+    import json
+
+    class AIKnowledgeBase():
+        def __init__(self):
+            self.locations = self.load_data("locations.json")
+            self.characters = self.load_data("characters.json")
+            self.scenes = self.load_data("scenes.json")
+
+        def load_data(self, file_name):
+            path = "ai_talk/data/" + file_name
+
+            if renpy.loadable(path):
+                with renpy.open_file(path, "utf-8") as fn:
+                    return json.loads(fn.read())
+            else:
+                return {}
+
+        def get_location(self, location_id):
+            return self.locations.get(location_id, None)
+            
+        def get_character(self, character_id):
+            return self.characters.get(character_id, None)
+
+        def get_scene(self, char, scene_id):
+            scenes = self.scenes.get(char, None)
+
+            if not scenes:
+                return None
+
+            return scenes.get(scene_id, None)
+
+        def get_char_scenes(self, char):
+            scenes_list = self.scenes.get(char, None)
+
+            if scenes_list:
+                return scenes_list.keys()
+
+            return []
+
+    knowledge_base = AIKnowledgeBase()

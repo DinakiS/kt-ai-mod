@@ -1,0 +1,29 @@
+init python in ai_talk:
+    import store
+
+    class ParseEmotionsProxy():
+        def __init__(self, provider):
+            self.provider = provider
+
+        def make_request(self, prompt, chars):
+            response = self.provider.make_request(prompt, chars)
+
+            # get location from `(emotion: "location name")`
+            if "(emotion: " in response:
+                emotion = response.split("(emotion: ")[1].split(")")[0]
+
+                # remove command from response
+                response = response.replace("(emotion: " + emotion + ")", "").strip()
+
+                emotion = emotion.replace("\\_", "_").replace('"', '')
+
+                char_data = knowledge_base.get_character(chars)
+
+                if char_data and "emotions" in char_data and emotion in char_data["emotions"]:
+                    char = getattr(store, chars)
+                    #char.reset()
+                    char.update(char_data["emotions"][emotion])
+                else:
+                    renpy.notify("Could not find emotion: " + emotion)
+
+            return response

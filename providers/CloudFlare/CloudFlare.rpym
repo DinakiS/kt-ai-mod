@@ -1,0 +1,65 @@
+default persistent.ai_talk_cloudflare_token = ""
+default persistent.ai_talk_cloudflare_host = "https://gateway.ai.cloudflare.com/v1/ACCOUNT_TAG/GATEWAY/workers-ai/@cf/meta/llama-2-7b-chat-int8"
+
+init 1 python in ai_talk:
+    import requests
+    import store
+    from store import persistent
+
+    class CloudFlareProvider(AIProvider):
+        name = "CloudFlare"
+        options = "options_ai_talk_cloudflare"
+
+        def __init__(self):
+            self.host = persistent.ai_talk_cloudflare_host
+            self.token = persistent.ai_talk_cloudflare_token
+
+            self.system_messages_generator = BaseMessageGenerator()
+
+        def make_request(self, prompt, char):
+            if len(chats_history.get_char_history(char)) == 0 or len(chats_history.get_char_history(char)) % 10 == 0:
+                chats_history.add_to_char_history(char, { "role": "system", "content": self.system_messages_generator.start_message(char) })
+                chats_history.add_to_char_history(char, { "role": "system", "content": self.system_messages_generator.data_lists(char) })
+            
+            chats_history.add_to_char_history(char, { "role": "user", "content": prompt })
+
+            body = {
+                "messages": chats_history.get_char_history(char)
+            }
+
+            headers = {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer {}".format(self.token)
+            }
+
+            response = requests.post(self.host, headers=headers, json=body)
+
+            return self.parse_request(response, char)
+
+        def parse_request(self, response, char):
+            json_resp = response.json()
+
+            print(str(json_resp))
+
+            if json_resp.get("errors", None):
+                return "Error: " + str(json_resp["errors"])
+
+            if response.status_code != 200:
+                return "Unknown Error."
+
+            message = json_resp.get("result", "Unknown Error.")
+            raw_response = message.get("response", "Unknown Error.")
+            try:
+                ai_response = json.loads(raw_response).get("response")
+            except:
+                ai_response = raw_response
+
+            chats_history.add_to_char_history(char, message)
+
+            return ai_response
+
+        def list_models(self):
+            try :
+                return []
+            except:
+                return []
